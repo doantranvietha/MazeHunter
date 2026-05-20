@@ -12,6 +12,7 @@
   import AIArchetypes    from '$lib/components/landing/AIArchetypes.svelte';
   import LandingFooter   from '$lib/components/landing/LandingFooter.svelte';
   import FieldManualModal from '$lib/components/landing/FieldManualModal.svelte';
+  import ScrollToTop     from '$lib/components/landing/ScrollToTop.svelte';
 
   let hasSave = $state(false);
   let showFieldManual = $state(false);
@@ -76,6 +77,7 @@
     <AIArchetypes />
   </main>
 
+  <ScrollToTop />
   <LandingFooter />
 
   {#if showFieldManual}
