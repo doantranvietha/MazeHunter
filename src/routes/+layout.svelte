@@ -1,6 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
+	import AudioController from '$lib/components/AudioController.svelte';
 
 	let { children } = $props();
 </script>
@@ -17,4 +18,5 @@
 	/>
 </svelte:head>
 
+<AudioController />
 {@render children()}
