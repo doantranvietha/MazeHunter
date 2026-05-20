@@ -1,6 +1,7 @@
 <!-- LandingHeader.svelte - Fixed HUD nav bar + Command Center sidebar -->
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { audioManager } from '$lib/systems/audio-manager.js';
 
   let statusText  = $state('Initializing...');
   let statusColor = $state('text-secondary');
@@ -9,9 +10,15 @@
   let sidebarOpen = $state(false);
   let activeTab   = $state<'settings' | 'sysinfo'>('settings');
 
-  let sfxVolume = $state(70);
-  let bgmVolume = $state(50);
+  let sfxVolume = $state(Math.round(audioManager.getSfxVolume() * 100));
+  let bgmVolume = $state(Math.round(audioManager.getMusicVolume() * 100));
+  let audioEnabled = $state(audioManager.getEnabled());
   let scanlines = $state(true);
+
+  // ── Sync sliders → audioManager reactively ───────────────────
+  $effect(() => { audioManager.setSfxVolume(sfxVolume / 100); });
+  $effect(() => { audioManager.setMusicVolume(bgmVolume / 100); });
+  $effect(() => { audioManager.setEnabled(audioEnabled); });
 
   const tabs = [
     { id: 'settings' as const, label: 'Settings', icon: 'tune' },
@@ -137,6 +144,21 @@
                 <span class="font-data-sm text-[10px] text-white">{bgmVolume}%</span>
               </div>
               <input type="range" min="0" max="100" bind:value={bgmVolume} class="w-full accent-primary h-1 cursor-pointer" aria-label="BGM volume" />
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <p class="font-label-caps text-[10px] uppercase text-on-surface-variant">Master Audio</p>
+                <p class="text-[10px] text-outline mt-0.5">Mute all sounds</p>
+              </div>
+              <button
+                role="switch"
+                aria-label="Toggle audio"
+                aria-checked={audioEnabled}
+                onclick={() => (audioEnabled = !audioEnabled)}
+                class="relative h-5 w-10 shrink-0 overflow-hidden rounded-full transition-colors {audioEnabled ? 'bg-primary' : 'bg-outline-variant'}"
+              >
+                <span class="absolute left-0.5 top-0.5 size-4 rounded-full bg-white transition-transform {audioEnabled ? 'translate-x-5' : 'translate-x-0'}"></span>
+              </button>
             </div>
           </div>
         </div>
