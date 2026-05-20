@@ -211,7 +211,7 @@ export function getRoundBombs(round: number): number {
 }
 
 /**
- * Time limit (ms) for a wave (used for countdown and wave scoring).
+ * Time limit (ms) for a wave (used for countdown and elapsed-time scoring).
  * Round 1: generous; Round 3: tight.
  */
 export function getWaveTimeLimit(wave: number): number {
@@ -225,9 +225,15 @@ export function getWaveTimeLimit(wave: number): number {
 
 /**
  * Score bonus for completing a wave.
+ * The round starts from a maximum score and loses points as elapsed time increases.
  */
-export function calcWaveScore(wave: number, timeRemainingMs: number): number {
-  return wave * 100 + Math.floor(timeRemainingMs / 1000) * 10;
+export function calcWaveScore(wave: number, timeElapsedMs: number): number {
+  const timeLimitSeconds = Math.floor(getWaveTimeLimit(wave) / 1000);
+  const elapsedSeconds = Math.floor(timeElapsedMs / 1000);
+  const maxRoundScore = wave * 100 + timeLimitSeconds * 10;
+  const timePenalty = elapsedSeconds * 10;
+
+  return Math.max(0, maxRoundScore - timePenalty);
 }
 
 /**

@@ -894,8 +894,8 @@ export class GameLoop {
   }
 
   private _completeRound() {
-    const timeRemaining = Math.max(0, getWaveTimeLimit(this._state.wave) - this._waveTimeMs);
-    const bonus    = calcWaveScore(this._state.wave, timeRemaining);
+    const timeElapsed = Math.max(0, this._waveTimeMs);
+    const bonus    = calcWaveScore(this._state.wave, timeElapsed);
     const newScore = this._state.score + bonus;
     const nextWave = this._state.wave + 1;
 
